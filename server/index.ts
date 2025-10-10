@@ -1,8 +1,49 @@
 // Server code entry point
 
+
 import express from 'express';
 import ipRangeCheck from 'ip-range-check';
 import { neon } from '@netlify/neon';
+import jwt, { JwtHeader, VerifyErrors } from 'jsonwebtoken';
+const jwksClient = require('jwks-rsa');
+type SigningKey = any;
+import { Request, Response, NextFunction } from 'express';
+// JWT Auth configuration
+const jwksUri = 'https://api.stack-auth.com/api/v1/projects/a0e6a354-f451-4267-a941-f295592959be/.well-known/jwks.json';
+const client = jwksClient({ jwksUri });
+
+function getKey(header: JwtHeader, callback: (err: Error | null, key?: string) => void) {
+  client.getSigningKey(header.kid as string, function (err: Error | null, key: SigningKey | undefined) {
+    if (err || !key) {
+      callback(err || new Error('No signing key found'));
+    } else {
+      const signingKey = key.getPublicKey();
+      callback(null, signingKey);
+    }
+  });
+}
+
+// Patch Express Request type to allow req.user
+declare global {
+  namespace Express {
+    interface Request {
+      user?: any;
+    }
+  }
+}
+
+// JWT authentication middleware
+function jwtAuthMiddleware(req: Request, res: Response, next: NextFunction) {
+  const authHeader = req.headers['authorization'];
+  if (!authHeader) return res.status(401).json({ error: 'No authorization header' });
+  const token = authHeader.split(' ')[1];
+  if (!token) return res.status(401).json({ error: 'No token provided' });
+  jwt.verify(token, getKey, { algorithms: ['RS256'] }, (err: VerifyErrors | null, decoded: any) => {
+    if (err) return res.status(401).json({ error: 'Invalid token', details: err.message });
+    req.user = decoded;
+    next();
+  });
+}
 
 const sql = neon(); // automatically uses env NETLIFY_DATABASE_URL
 
@@ -38,14 +79,14 @@ app.use((req, res, next) => {
   }
 });
 
-// Example route
 
-app.get('/', async (req, res) => {
+// Example protected route
+app.get('/', jwtAuthMiddleware, async (req, res) => {
   // Example: fetch a post with id 1
   try {
     const postId = 1;
     const [post] = await sql`SELECT * FROM posts WHERE id = ${postId}`;
-    res.json({ message: 'Hello from VPN server!', post });
+    res.json({ message: 'Hello from VPN server!', post, user: req.user });
   } catch (error) {
     let message = 'Unknown error';
     if (error instanceof Error) {
