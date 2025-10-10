@@ -1,6 +1,10 @@
 // Server code entry point
+
 import express from 'express';
 import ipRangeCheck from 'ip-range-check';
+import { neon } from '@netlify/neon';
+
+const sql = neon(); // automatically uses env NETLIFY_DATABASE_URL
 
 const app = express();
 
@@ -35,8 +39,20 @@ app.use((req, res, next) => {
 });
 
 // Example route
-app.get('/', (req, res) => {
-  res.send('Hello from VPN server!');
+
+app.get('/', async (req, res) => {
+  // Example: fetch a post with id 1
+  try {
+    const postId = 1;
+    const [post] = await sql`SELECT * FROM posts WHERE id = ${postId}`;
+    res.json({ message: 'Hello from VPN server!', post });
+  } catch (error) {
+    let message = 'Unknown error';
+    if (error instanceof Error) {
+      message = error.message;
+    }
+    res.status(500).json({ error: 'Database query failed', details: message });
+  }
 });
 
 const port = process.env.PORT || 3000;
