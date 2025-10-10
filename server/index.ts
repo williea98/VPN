@@ -13,6 +13,7 @@ const allowedIPs = [
   '74.220.56.0/24',
   '174.55.58.54',
   '34.82.80.145',
+  // Removed '2601:0985:4482:a2a0:947f:d429:9f50:50cc'
 ];
 
 // Middleware to allow only requests from allowed IPs/subnets
