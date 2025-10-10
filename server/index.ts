@@ -5,7 +5,7 @@ import express from 'express';
 import ipRangeCheck from 'ip-range-check';
 import { neon } from '@netlify/neon';
 import jwt, { JwtHeader, VerifyErrors } from 'jsonwebtoken';
-const jwksClient = require('jwks-rsa');
+import jwksClient from 'jwks-rsa';
 type SigningKey = any;
 import { Request, Response, NextFunction } from 'express';
 // JWT Auth configuration
