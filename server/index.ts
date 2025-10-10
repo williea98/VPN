@@ -45,7 +45,8 @@ function jwtAuthMiddleware(req: Request, res: Response, next: NextFunction) {
   });
 }
 
-const sql = neon(); // automatically uses env NETLIFY_DATABASE_URL
+console.log('NETLIFY_DATABASE_URL:', process.env.NETLIFY_DATABASE_URL);
+const sql = neon(process.env.NETLIFY_DATABASE_URL); // explicitly use env variable
 
 const app = express();
 
