@@ -12,7 +12,7 @@ Preferred communication style: Simple, everyday language.
 
 ### Frontend Architecture
 
-**Framework & Build System**
+\n### Framework & Build System
 - **React 18 with TypeScript** - Type-safe component development with strict mode enabled
 - **Vite** - Fast development server and optimized production builds with hot module replacement
 - **Wouter** - Lightweight client-side routing (minimal overhead alternative to React Router)
