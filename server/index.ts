@@ -11,6 +11,7 @@ const allowedIPs = [
   '44.227.217.144',
   '74.220.48.0/24',
   '74.220.56.0/24',
+  '2601:0985:4482:a2a0:947f:d429:9f50:50cc',
 ];
 
 // Middleware to allow only requests from allowed IPs/subnets
