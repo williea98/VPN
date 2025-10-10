@@ -15,7 +15,14 @@ const allowedIPs = [
 
 // Middleware to allow only requests from allowed IPs/subnets
 app.use((req, res, next) => {
-  const ip = req.headers['x-forwarded-for']?.toString().split(',')[0] || req.socket.remoteAddress;
+  let ip = req.headers['x-forwarded-for']?.toString().split(',')[0] || req.socket.remoteAddress;
+  if (!ip) {
+    return res.status(400).send('Unable to determine client IP.');
+  }
+  // Remove IPv6 prefix if present (e.g., ::ffff:127.0.0.1)
+  if (ip.startsWith('::ffff:')) {
+    ip = ip.substring(7);
+  }
   if (ipRangeCheck(ip, allowedIPs)) {
     next();
   } else {
