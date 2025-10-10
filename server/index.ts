@@ -17,6 +17,7 @@ const allowedIPs = [
 // Middleware to allow only requests from allowed IPs/subnets
 app.use((req, res, next) => {
   let ip = req.headers['x-forwarded-for']?.toString().split(',')[0] || req.socket.remoteAddress;
+  console.log('Detected client IP:', ip);
   if (!ip) {
     return res.status(400).send('Unable to determine client IP.');
   }
