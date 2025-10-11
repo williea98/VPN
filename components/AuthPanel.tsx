@@ -10,42 +10,54 @@ export default function AuthPanel() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [user, setUser] = useState<any>(null);
   const [serverResponse, setServerResponse] = useState('Loading server response...');
+  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    setLoading(true);
     Auth0.createAuth0Client({
       domain: AUTH0_DOMAIN,
       clientId: AUTH0_CLIENT_ID,
       cacheLocation: 'localstorage',
       useRefreshTokens: true,
       authorizationParams: { audience: AUTH0_AUDIENCE }
-    }).then(async (client) => {
-      setAuth0(client);
-      // Handle redirect callback
-      if (window.location.search.includes('code=') && window.location.search.includes('state=')) {
-        await client.handleRedirectCallback();
-        window.history.replaceState({}, document.title, '/');
-      }
-      updateUI(client);
-    });
+    })
+      .then(async (client) => {
+        setAuth0(client);
+        // Handle redirect callback
+        if (window.location.search.includes('code=') && window.location.search.includes('state=')) {
+          await client.handleRedirectCallback();
+          window.history.replaceState({}, document.title, '/');
+        }
+        await updateUI(client);
+      })
+      .catch((err) => {
+        setError('Auth0 initialization failed: ' + (err?.message || err));
+      })
+      .finally(() => setLoading(false));
     // eslint-disable-next-line
   }, []);
 
   const updateUI = async (client: any) => {
-    const authenticated = await client.isAuthenticated();
-    setIsAuthenticated(authenticated);
-    if (authenticated) {
-      const user = await client.getUser();
-      setUser(user);
-      const token = await client.getTokenSilently();
-      fetch('/api/hello', {
-        headers: { 'Authorization': `Bearer ${token}` }
-      })
-        .then(res => res.json())
-        .then(data => setServerResponse(JSON.stringify(data, null, 2)))
-        .catch(() => setServerResponse('Could not connect to server.'));
-    } else {
-      setUser(null);
-      setServerResponse('Please log in to access the API.');
+    try {
+      const authenticated = await client.isAuthenticated();
+      setIsAuthenticated(authenticated);
+      if (authenticated) {
+        const user = await client.getUser();
+        setUser(user);
+        const token = await client.getTokenSilently();
+        fetch('/api/hello', {
+          headers: { 'Authorization': `Bearer ${token}` }
+        })
+          .then(res => res.json())
+          .then(data => setServerResponse(JSON.stringify(data, null, 2)))
+          .catch((err) => setServerResponse('Could not connect to server: ' + (err?.message || err)));
+      } else {
+        setUser(null);
+        setServerResponse('Please log in to access the API.');
+      }
+    } catch (err: any) {
+      setError('Auth0 error: ' + (err?.message || err));
     }
   };
 
@@ -55,9 +67,12 @@ export default function AuthPanel() {
   return (
     <div>
       <h1>VPN App is Live</h1>
-      {!isAuthenticated ? (
+      {loading && <div>Loading...</div>}
+      {error && <div style={{ color: 'red' }}>Error: {error}</div>}
+      {!loading && !isAuthenticated && !error && (
         <button onClick={handleLogin}>Login</button>
-      ) : (
+      )}
+      {!loading && isAuthenticated && !error && (
         <button onClick={handleLogout}>Logout</button>
       )}
       <div id="user-info">
@@ -69,3 +84,4 @@ export default function AuthPanel() {
     </div>
   );
 }
+// ...existing code...
