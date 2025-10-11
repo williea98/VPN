@@ -1,9 +1,13 @@
 import { neon } from '@netlify/neon';
 import jwt from 'jsonwebtoken';
 import jwksClient from 'jwks-rsa';
-import type { VercelRequest, VercelResponse } from '@vercel/node';
 
-const jwksUri = 'https://api.stack-auth.com/api/v1/projects/a0e6a354-f451-4267-a941-f295592959be/.well-known/jwks.json';
+
+
+// TODO: Replace with your Auth0 domain and audience
+const AUTH0_DOMAIN = process.env.AUTH0_DOMAIN || 'YOUR_AUTH0_DOMAIN';
+const AUTH0_AUDIENCE = process.env.AUTH0_AUDIENCE || 'YOUR_AUTH0_AUDIENCE';
+const jwksUri = `https://${AUTH0_DOMAIN}/.well-known/jwks.json`;
 const client = jwksClient({ jwksUri });
 
 function getKey(header: jwt.JwtHeader, callback: (err: Error | null, key?: string) => void) {
@@ -28,7 +32,12 @@ const allowedIPs = [
 ];
 import ipRangeCheck from 'ip-range-check';
 
-export default async function handler(req: VercelRequest, res: VercelResponse) {
+/**
+ * @param {import('http').IncomingMessage & { headers: any, socket: any }} req
+ * @param {import('http').ServerResponse & { json?: Function }} res
+ */
+// @ts-ignore
+export default async function handler(req, res) {
   // IP check
   let ip = req.headers['x-forwarded-for']?.toString().split(',')[0] || req.socket?.remoteAddress;
   if (!ip) return res.status(400).send('Unable to determine client IP.');
@@ -41,7 +50,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const token = authHeader.split(' ')[1];
   if (!token) return res.status(401).json({ error: 'No token provided' });
 
-  jwt.verify(token, getKey, { algorithms: ['RS256'] }, async (err, decoded) => {
+  jwt.verify(token, getKey, {
+    algorithms: ['RS256'],
+    audience: AUTH0_AUDIENCE,
+    issuer: `https://${AUTH0_DOMAIN}/`
+  }, async (err, decoded) => {
     if (err) return res.status(401).json({ error: 'Invalid token', details: err.message });
     // DB query
     try {
