@@ -4,6 +4,12 @@ console.log('ENV:', {
   AUTH0_AUDIENCE: process.env.AUTH0_AUDIENCE,
   NETLIFY_DATABASE_URL: process.env.NETLIFY_DATABASE_URL,
 });
+// Debug: Log environment variables and request info for Render troubleshooting
+console.log('ENV:', {
+  AUTH0_DOMAIN: process.env.AUTH0_DOMAIN,
+  AUTH0_AUDIENCE: process.env.AUTH0_AUDIENCE,
+  NETLIFY_DATABASE_URL: process.env.NETLIFY_DATABASE_URL,
+});
 
 // Optionally log incoming request headers (uncomment for more detail)
 // export default async function handler(req, res) {
@@ -48,6 +54,7 @@ const allowedIPs = [
  */
 // @ts-ignore
 export default async function handler(req, res) {
+  console.log('Request headers:', req.headers);
   // IP check
   let ip = req.headers['x-forwarded-for']?.toString().split(',')[0] || req.socket?.remoteAddress;
   if (!ip) return res.status(400).send('Unable to determine client IP.');
