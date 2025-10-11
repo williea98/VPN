@@ -2,4 +2,3 @@
   Netlify _redirects file for SPA support
   Redirect all requests to index.html
 */
-/*    /index.html   200
