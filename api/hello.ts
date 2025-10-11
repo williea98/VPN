@@ -55,7 +55,7 @@ const allowedIPs = [
 // @ts-ignore
 export default async function handler(req, res) {
   console.log('Request headers:', req.headers);
-  // IP check (RE-ENABLED)
+  // IP check (DISABLED FOR DEBUGGING)
   let ip = req.headers['x-forwarded-for']?.toString().split(',')[0] || req.socket?.remoteAddress;
   if (!ip) return res.status(400).send('Unable to determine client IP.');
   if (ip.startsWith('::ffff:')) ip = ip.substring(7);
