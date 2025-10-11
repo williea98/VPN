@@ -28,9 +28,10 @@
     "moduleResolution": "bundler",
     "baseUrl": ".",
     "types": [
-      "node",
-      "@types/react",
-      "@types/node"
+  "node",
+  "vite/client",
+  "@types/react",
+  "@types/node"
     ],
     "paths": {
       "@/*": [
