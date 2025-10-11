@@ -1,3 +1,15 @@
+// Debug: Log environment variables and request info for Render troubleshooting
+console.log('ENV:', {
+  AUTH0_DOMAIN: process.env.AUTH0_DOMAIN,
+  AUTH0_AUDIENCE: process.env.AUTH0_AUDIENCE,
+  NETLIFY_DATABASE_URL: process.env.NETLIFY_DATABASE_URL,
+});
+
+// Optionally log incoming request headers (uncomment for more detail)
+// export default async function handler(req, res) {
+//   console.log('Request headers:', req.headers);
+//   ...existing code...
+// }
 import { neon } from '@netlify/neon';
 import jwt from 'jsonwebtoken';
 import jwksClient from 'jwks-rsa';
