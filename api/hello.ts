@@ -14,16 +14,11 @@ console.log('ENV:', {
 // Optionally log incoming request headers (uncomment for more detail)
 // export default async function handler(req, res) {
 //   console.log('Request headers:', req.headers);
-//   ...existing code...
-// }
-import { neon } from '@netlify/neon';
-import jwt from 'jsonwebtoken';
-import jwksClient from 'jwks-rsa';
-import ipRangeCheck from 'ip-range-check';
-
-// Use real Auth0 domain and audience from environment variables
-const AUTH0_DOMAIN = process.env.AUTH0_DOMAIN || 'dev-rqzu0pgrlqdjxi1c.us.auth0.com';
-const AUTH0_AUDIENCE = process.env.AUTH0_AUDIENCE || '';
+  // IP check (DISABLED FOR DEBUGGING)
+  // let ip = req.headers['x-forwarded-for']?.toString().split(',')[0] || req.socket?.remoteAddress;
+  // if (!ip) return res.status(400).send('Unable to determine client IP.');
+  // if (ip.startsWith('::ffff:')) ip = ip.substring(7);
+  // if (!ipRangeCheck(ip, allowedIPs)) return res.status(403).send('Forbidden: Your IP is not allowed.');
 const jwksUri = `https://${AUTH0_DOMAIN}/.well-known/jwks.json`;
 const client = jwksClient({ jwksUri });
 
