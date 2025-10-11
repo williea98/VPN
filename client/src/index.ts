@@ -2,9 +2,9 @@
 
 import * as Auth0 from '@auth0/auth0-spa-js';
 
-const AUTH0_DOMAIN = import.meta.env.VITE_AUTH0_DOMAIN || 'YOUR_AUTH0_DOMAIN';
-const AUTH0_CLIENT_ID = import.meta.env.VITE_AUTH0_CLIENT_ID || 'YOUR_AUTH0_CLIENT_ID';
-const AUTH0_AUDIENCE = import.meta.env.VITE_AUTH0_AUDIENCE || 'YOUR_AUTH0_AUDIENCE';
+const AUTH0_DOMAIN = 'dev-rqzu0pgrlqdjxi1c.us.auth0.com';
+const AUTH0_CLIENT_ID = 'Wl8rsBrBaS3uV19BtFNe0SCZ2abZwIvc';
+const AUTH0_AUDIENCE = '';
 
 async function main() {
 	const root = document.getElementById('root');
