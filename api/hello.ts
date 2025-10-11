@@ -1,8 +1,7 @@
 import { neon } from '@netlify/neon';
 import jwt from 'jsonwebtoken';
 import jwksClient from 'jwks-rsa';
-
-
+import ipRangeCheck from 'ip-range-check';
 
 // Use real Auth0 domain and audience from environment variables
 const AUTH0_DOMAIN = process.env.AUTH0_DOMAIN || 'dev-rqzu0pgrlqdjxi1c.us.auth0.com';
@@ -30,7 +29,6 @@ const allowedIPs = [
   '174.55.58.54',
   '34.82.80.145',
 ];
-import ipRangeCheck from 'ip-range-check';
 
 /**
  * @param {import('http').IncomingMessage & { headers: any, socket: any }} req
