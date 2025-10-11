@@ -1,0 +1,6 @@
+platform :ios, '15.0'
+use_frameworks!
+
+target 'SwiftSample' do
+  pod 'Auth0', '~> 2.15'
+end
