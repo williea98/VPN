@@ -4,9 +4,9 @@ import jwksClient from 'jwks-rsa';
 
 
 
-// TODO: Replace with your Auth0 domain and audience
-const AUTH0_DOMAIN = process.env.AUTH0_DOMAIN || 'YOUR_AUTH0_DOMAIN';
-const AUTH0_AUDIENCE = process.env.AUTH0_AUDIENCE || 'YOUR_AUTH0_AUDIENCE';
+// Use real Auth0 domain and audience from environment variables
+const AUTH0_DOMAIN = process.env.AUTH0_DOMAIN || 'dev-rqzu0pgrlqdjxi1c.us.auth0.com';
+const AUTH0_AUDIENCE = process.env.AUTH0_AUDIENCE || '';
 const jwksUri = `https://${AUTH0_DOMAIN}/.well-known/jwks.json`;
 const client = jwksClient({ jwksUri });
 
