@@ -25,7 +25,12 @@ export default function AuthPanel() {
         await client.handleRedirectCallback();
         window.history.replaceState({}, document.title, '/');
       }
-      updateUI(client);
+      const authenticated = await client.isAuthenticated();
+      if (!authenticated) {
+        await client.loginWithRedirect();
+      } else {
+        updateUI(client);
+      }
     });
     // eslint-disable-next-line
   }, []);
