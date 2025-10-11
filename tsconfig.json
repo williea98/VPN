@@ -29,7 +29,8 @@
     "baseUrl": ".",
     "types": [
       "node",
-      "vite/client"
+      "@types/react",
+      "@types/node"
     ],
     "paths": {
       "@/*": [
@@ -44,18 +45,5 @@
     "resolveJsonModule": true,
     "isolatedModules": true
   },
-  "ports": [
-    {
-      "name": "client",
-      "port": 3000
-    },
-    {
-      "name": "server",
-      "port": 4000
-    },
-    {
-      "name": "shared",
-      "port": 5000
-    }
-  ]
+  
 }
