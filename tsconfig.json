@@ -29,7 +29,6 @@
     "baseUrl": ".",
     "types": [
   "node",
-  "vite/client",
   "@types/react",
   "@types/node"
     ],
