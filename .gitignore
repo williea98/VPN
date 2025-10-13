@@ -1,6 +1,18 @@
 node_modules
-node_modules
 
 # Local Netlify folder
 .netlify
 .vercel
+
+# Next.js build output
+.next
+dist
+build
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment files
+.env.local
+.env.*.local
