@@ -14,8 +14,18 @@ const config = {
 
 app.use(auth(config));
 
+
 app.get('/', (req, res) => {
-  res.send(req.oidc.isAuthenticated() ? 'Logged in' : 'Logged out');
+  if (req.oidc.isAuthenticated()) {
+    res.send('Logged in');
+  } else {
+    res.send('<a href="/login">Login with Auth0</a>');
+  }
+});
+
+// Explicit login route to trigger Auth0 login
+app.get('/login', (req, res) => {
+  res.oidc.login();
 });
 
 app.get('/profile', (req, res) => {
